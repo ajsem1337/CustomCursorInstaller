@@ -1,0 +1,24 @@
+Third-party software notices
+
+This program contains the Rust crates listed below, unmodified. Their source
+code is available from https://crates.io and the repositories listed. Each
+license text below is preceded by the crates distributed under it and their
+authors as declared in Cargo.toml.
+{{#each licenses}}
+
+================================================================================
+{{{name}}} ({{{id}}})
+Used by:
+{{#each used_by}}
+- {{{crate.name}}} {{{crate.version}}}{{#if crate.repository}} <{{{crate.repository}}}>{{/if}}
+{{#if crate.authors}}
+  Authors: {{#each crate.authors}}{{#unless @first}}, {{/unless}}{{{this}}}{{/each}}
+{{/if}}
+{{/each}}
+--------------------------------------------------------------------------------
+{{#unless source_path}}{{#unless (eq id "Apache-2.0")}}
+MISSING-LICENSE-FILE: add a clarification to about.toml
+{{/unless}}{{/unless}}
+
+{{{text}}}
+{{/each}}
