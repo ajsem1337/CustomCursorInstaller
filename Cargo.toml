@@ -23,7 +23,7 @@ slint = { version = "1.19", default-features = false, features = [
     "raw-window-handle-06",
 ] }
 raw-window-handle = "0.6"
-windows-sys = { version = "0.61", features = [
+windows-sys = { version = "0.101", features = [
     "Win32_Foundation",
     "Win32_Devices_DeviceAndDriverInstallation",
     "Win32_Graphics_Dwm",
