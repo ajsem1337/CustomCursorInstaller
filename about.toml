@@ -1,0 +1,600 @@
+# cargo-about 0.9.3: the release writes THIRD-PARTY-LICENSES.txt from about.hbs.
+# Only licenses listed here may ship; `--fail` stops the release otherwise.
+accepted = ["LicenseRef-Slint-Royalty-free-2.0", "MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "BSL-1.0", "Unicode-3.0", "Zlib"]
+ignore-build-dependencies = false
+ignore-dev-dependencies = true
+private = { ignore = true }
+
+# Slint ships its license texts in LICENSES/, which cargo-about does not scan.
+
+[slint.clarify]
+license = "GPL-3.0-only OR LicenseRef-Slint-Royalty-free-2.0 OR LicenseRef-Slint-Software-3.0"
+
+[[slint.clarify.files]]
+path = "LICENSES/GPL-3.0-only.txt"
+license = "GPL-3.0-only"
+checksum = "b6a8bf63ae2c95b0aa256ee774680d7bd18f21f457da75466f7610b3b16acc4e"
+
+[[slint.clarify.files]]
+path = "LICENSES/LicenseRef-Slint-Royalty-free-2.0.md"
+license = "LicenseRef-Slint-Royalty-free-2.0"
+checksum = "5167f5056e850419106ab6265efbdca7cba4d99c849d1445ca0bbf6a1e2315fe"
+
+[[slint.clarify.files]]
+path = "LICENSES/LicenseRef-Slint-Software-3.0.md"
+license = "LicenseRef-Slint-Software-3.0"
+checksum = "a235744b92f4453fe18e081e54f29468a6a9db6a44e9a8f6364a48001ba4f10f"
+
+[slint-build.clarify]
+license = "GPL-3.0-only OR LicenseRef-Slint-Royalty-free-2.0 OR LicenseRef-Slint-Software-3.0"
+
+[[slint-build.clarify.files]]
+path = "LICENSES/GPL-3.0-only.txt"
+license = "GPL-3.0-only"
+checksum = "b6a8bf63ae2c95b0aa256ee774680d7bd18f21f457da75466f7610b3b16acc4e"
+
+[[slint-build.clarify.files]]
+path = "LICENSES/LicenseRef-Slint-Royalty-free-2.0.md"
+license = "LicenseRef-Slint-Royalty-free-2.0"
+checksum = "5167f5056e850419106ab6265efbdca7cba4d99c849d1445ca0bbf6a1e2315fe"
+
+[[slint-build.clarify.files]]
+path = "LICENSES/LicenseRef-Slint-Software-3.0.md"
+license = "LicenseRef-Slint-Software-3.0"
+checksum = "a235744b92f4453fe18e081e54f29468a6a9db6a44e9a8f6364a48001ba4f10f"
+
+[slint-macros.clarify]
+license = "GPL-3.0-only OR LicenseRef-Slint-Royalty-free-2.0 OR LicenseRef-Slint-Software-3.0"
+
+[[slint-macros.clarify.files]]
+path = "LICENSES/GPL-3.0-only.txt"
+license = "GPL-3.0-only"
+checksum = "b6a8bf63ae2c95b0aa256ee774680d7bd18f21f457da75466f7610b3b16acc4e"
+
+[[slint-macros.clarify.files]]
+path = "LICENSES/LicenseRef-Slint-Royalty-free-2.0.md"
+license = "LicenseRef-Slint-Royalty-free-2.0"
+checksum = "5167f5056e850419106ab6265efbdca7cba4d99c849d1445ca0bbf6a1e2315fe"
+
+[[slint-macros.clarify.files]]
+path = "LICENSES/LicenseRef-Slint-Software-3.0.md"
+license = "LicenseRef-Slint-Software-3.0"
+checksum = "a235744b92f4453fe18e081e54f29468a6a9db6a44e9a8f6364a48001ba4f10f"
+
+[i-slint-backend-selector.clarify]
+license = "GPL-3.0-only OR LicenseRef-Slint-Royalty-free-2.0 OR LicenseRef-Slint-Software-3.0"
+
+[[i-slint-backend-selector.clarify.files]]
+path = "LICENSES/GPL-3.0-only.txt"
+license = "GPL-3.0-only"
+checksum = "b6a8bf63ae2c95b0aa256ee774680d7bd18f21f457da75466f7610b3b16acc4e"
+
+[[i-slint-backend-selector.clarify.files]]
+path = "LICENSES/LicenseRef-Slint-Royalty-free-2.0.md"
+license = "LicenseRef-Slint-Royalty-free-2.0"
+checksum = "5167f5056e850419106ab6265efbdca7cba4d99c849d1445ca0bbf6a1e2315fe"
+
+[[i-slint-backend-selector.clarify.files]]
+path = "LICENSES/LicenseRef-Slint-Software-3.0.md"
+license = "LicenseRef-Slint-Software-3.0"
+checksum = "a235744b92f4453fe18e081e54f29468a6a9db6a44e9a8f6364a48001ba4f10f"
+
+[i-slint-backend-winit.clarify]
+license = "GPL-3.0-only OR LicenseRef-Slint-Royalty-free-2.0 OR LicenseRef-Slint-Software-3.0"
+
+[[i-slint-backend-winit.clarify.files]]
+path = "LICENSES/GPL-3.0-only.txt"
+license = "GPL-3.0-only"
+checksum = "b6a8bf63ae2c95b0aa256ee774680d7bd18f21f457da75466f7610b3b16acc4e"
+
+[[i-slint-backend-winit.clarify.files]]
+path = "LICENSES/LicenseRef-Slint-Royalty-free-2.0.md"
+license = "LicenseRef-Slint-Royalty-free-2.0"
+checksum = "5167f5056e850419106ab6265efbdca7cba4d99c849d1445ca0bbf6a1e2315fe"
+
+[[i-slint-backend-winit.clarify.files]]
+path = "LICENSES/LicenseRef-Slint-Software-3.0.md"
+license = "LicenseRef-Slint-Software-3.0"
+checksum = "a235744b92f4453fe18e081e54f29468a6a9db6a44e9a8f6364a48001ba4f10f"
+
+[i-slint-common.clarify]
+license = "GPL-3.0-only OR LicenseRef-Slint-Royalty-free-2.0 OR LicenseRef-Slint-Software-3.0"
+
+[[i-slint-common.clarify.files]]
+path = "LICENSES/GPL-3.0-only.txt"
+license = "GPL-3.0-only"
+checksum = "b6a8bf63ae2c95b0aa256ee774680d7bd18f21f457da75466f7610b3b16acc4e"
+
+[[i-slint-common.clarify.files]]
+path = "LICENSES/LicenseRef-Slint-Royalty-free-2.0.md"
+license = "LicenseRef-Slint-Royalty-free-2.0"
+checksum = "5167f5056e850419106ab6265efbdca7cba4d99c849d1445ca0bbf6a1e2315fe"
+
+[[i-slint-common.clarify.files]]
+path = "LICENSES/LicenseRef-Slint-Software-3.0.md"
+license = "LicenseRef-Slint-Software-3.0"
+checksum = "a235744b92f4453fe18e081e54f29468a6a9db6a44e9a8f6364a48001ba4f10f"
+
+[i-slint-compiler.clarify]
+license = "GPL-3.0-only OR LicenseRef-Slint-Royalty-free-2.0 OR LicenseRef-Slint-Software-3.0"
+
+[[i-slint-compiler.clarify.files]]
+path = "LICENSES/GPL-3.0-only.txt"
+license = "GPL-3.0-only"
+checksum = "b6a8bf63ae2c95b0aa256ee774680d7bd18f21f457da75466f7610b3b16acc4e"
+
+[[i-slint-compiler.clarify.files]]
+path = "LICENSES/LicenseRef-Slint-Royalty-free-2.0.md"
+license = "LicenseRef-Slint-Royalty-free-2.0"
+checksum = "5167f5056e850419106ab6265efbdca7cba4d99c849d1445ca0bbf6a1e2315fe"
+
+[[i-slint-compiler.clarify.files]]
+path = "LICENSES/LicenseRef-Slint-Software-3.0.md"
+license = "LicenseRef-Slint-Software-3.0"
+checksum = "a235744b92f4453fe18e081e54f29468a6a9db6a44e9a8f6364a48001ba4f10f"
+
+[i-slint-core.clarify]
+license = "GPL-3.0-only OR LicenseRef-Slint-Royalty-free-2.0 OR LicenseRef-Slint-Software-3.0"
+
+[[i-slint-core.clarify.files]]
+path = "LICENSES/GPL-3.0-only.txt"
+license = "GPL-3.0-only"
+checksum = "b6a8bf63ae2c95b0aa256ee774680d7bd18f21f457da75466f7610b3b16acc4e"
+
+[[i-slint-core.clarify.files]]
+path = "LICENSES/LicenseRef-Slint-Royalty-free-2.0.md"
+license = "LicenseRef-Slint-Royalty-free-2.0"
+checksum = "5167f5056e850419106ab6265efbdca7cba4d99c849d1445ca0bbf6a1e2315fe"
+
+[[i-slint-core.clarify.files]]
+path = "LICENSES/LicenseRef-Slint-Software-3.0.md"
+license = "LicenseRef-Slint-Software-3.0"
+checksum = "a235744b92f4453fe18e081e54f29468a6a9db6a44e9a8f6364a48001ba4f10f"
+
+[i-slint-core-macros.clarify]
+license = "GPL-3.0-only OR LicenseRef-Slint-Royalty-free-2.0 OR LicenseRef-Slint-Software-3.0"
+
+[[i-slint-core-macros.clarify.files]]
+path = "LICENSES/GPL-3.0-only.txt"
+license = "GPL-3.0-only"
+checksum = "b6a8bf63ae2c95b0aa256ee774680d7bd18f21f457da75466f7610b3b16acc4e"
+
+[[i-slint-core-macros.clarify.files]]
+path = "LICENSES/LicenseRef-Slint-Royalty-free-2.0.md"
+license = "LicenseRef-Slint-Royalty-free-2.0"
+checksum = "5167f5056e850419106ab6265efbdca7cba4d99c849d1445ca0bbf6a1e2315fe"
+
+[[i-slint-core-macros.clarify.files]]
+path = "LICENSES/LicenseRef-Slint-Software-3.0.md"
+license = "LicenseRef-Slint-Software-3.0"
+checksum = "a235744b92f4453fe18e081e54f29468a6a9db6a44e9a8f6364a48001ba4f10f"
+
+[i-slint-renderer-software.clarify]
+license = "GPL-3.0-only OR LicenseRef-Slint-Royalty-free-2.0 OR LicenseRef-Slint-Software-3.0"
+
+[[i-slint-renderer-software.clarify.files]]
+path = "LICENSES/GPL-3.0-only.txt"
+license = "GPL-3.0-only"
+checksum = "b6a8bf63ae2c95b0aa256ee774680d7bd18f21f457da75466f7610b3b16acc4e"
+
+[[i-slint-renderer-software.clarify.files]]
+path = "LICENSES/LicenseRef-Slint-Royalty-free-2.0.md"
+license = "LicenseRef-Slint-Royalty-free-2.0"
+checksum = "5167f5056e850419106ab6265efbdca7cba4d99c849d1445ca0bbf6a1e2315fe"
+
+[[i-slint-renderer-software.clarify.files]]
+path = "LICENSES/LicenseRef-Slint-Software-3.0.md"
+license = "LicenseRef-Slint-Software-3.0"
+checksum = "a235744b92f4453fe18e081e54f29468a6a9db6a44e9a8f6364a48001ba4f10f"
+
+# windows-rs ships license-mit / license-apache-2.0, which cargo-about does not scan.
+
+[windows.clarify]
+license = "MIT OR Apache-2.0"
+
+[[windows.clarify.files]]
+path = "license-mit"
+license = "MIT"
+checksum = "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+
+[[windows.clarify.files]]
+path = "license-apache-2.0"
+license = "Apache-2.0"
+checksum = "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b"
+
+[windows-collections.clarify]
+license = "MIT OR Apache-2.0"
+
+[[windows-collections.clarify.files]]
+path = "license-mit"
+license = "MIT"
+checksum = "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+
+[[windows-collections.clarify.files]]
+path = "license-apache-2.0"
+license = "Apache-2.0"
+checksum = "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b"
+
+[windows-core.clarify]
+license = "MIT OR Apache-2.0"
+
+[[windows-core.clarify.files]]
+path = "license-mit"
+license = "MIT"
+checksum = "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+
+[[windows-core.clarify.files]]
+path = "license-apache-2.0"
+license = "Apache-2.0"
+checksum = "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b"
+
+[windows-future.clarify]
+license = "MIT OR Apache-2.0"
+
+[[windows-future.clarify.files]]
+path = "license-mit"
+license = "MIT"
+checksum = "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+
+[[windows-future.clarify.files]]
+path = "license-apache-2.0"
+license = "Apache-2.0"
+checksum = "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b"
+
+[windows-implement.clarify]
+license = "MIT OR Apache-2.0"
+
+[[windows-implement.clarify.files]]
+path = "license-mit"
+license = "MIT"
+checksum = "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+
+[[windows-implement.clarify.files]]
+path = "license-apache-2.0"
+license = "Apache-2.0"
+checksum = "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b"
+
+[windows-interface.clarify]
+license = "MIT OR Apache-2.0"
+
+[[windows-interface.clarify.files]]
+path = "license-mit"
+license = "MIT"
+checksum = "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+
+[[windows-interface.clarify.files]]
+path = "license-apache-2.0"
+license = "Apache-2.0"
+checksum = "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b"
+
+[windows-link.clarify]
+license = "MIT OR Apache-2.0"
+
+[[windows-link.clarify.files]]
+path = "license-mit"
+license = "MIT"
+checksum = "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+
+[[windows-link.clarify.files]]
+path = "license-apache-2.0"
+license = "Apache-2.0"
+checksum = "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b"
+
+[windows-numerics.clarify]
+license = "MIT OR Apache-2.0"
+
+[[windows-numerics.clarify.files]]
+path = "license-mit"
+license = "MIT"
+checksum = "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+
+[[windows-numerics.clarify.files]]
+path = "license-apache-2.0"
+license = "Apache-2.0"
+checksum = "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b"
+
+[windows-result.clarify]
+license = "MIT OR Apache-2.0"
+
+[[windows-result.clarify.files]]
+path = "license-mit"
+license = "MIT"
+checksum = "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+
+[[windows-result.clarify.files]]
+path = "license-apache-2.0"
+license = "Apache-2.0"
+checksum = "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b"
+
+[windows-strings.clarify]
+license = "MIT OR Apache-2.0"
+
+[[windows-strings.clarify.files]]
+path = "license-mit"
+license = "MIT"
+checksum = "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+
+[[windows-strings.clarify.files]]
+path = "license-apache-2.0"
+license = "Apache-2.0"
+checksum = "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b"
+
+[windows-sys.clarify]
+license = "MIT OR Apache-2.0"
+
+[[windows-sys.clarify.files]]
+path = "license-mit"
+license = "MIT"
+checksum = "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+
+[[windows-sys.clarify.files]]
+path = "license-apache-2.0"
+license = "Apache-2.0"
+checksum = "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b"
+
+[windows-targets.clarify]
+license = "MIT OR Apache-2.0"
+
+[[windows-targets.clarify.files]]
+path = "license-mit"
+license = "MIT"
+checksum = "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+
+[[windows-targets.clarify.files]]
+path = "license-apache-2.0"
+license = "Apache-2.0"
+checksum = "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b"
+
+[windows-threading.clarify]
+license = "MIT OR Apache-2.0"
+
+[[windows-threading.clarify.files]]
+path = "license-mit"
+license = "MIT"
+checksum = "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+
+[[windows-threading.clarify.files]]
+path = "license-apache-2.0"
+license = "Apache-2.0"
+checksum = "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b"
+
+[windows_x86_64_msvc.clarify]
+license = "MIT OR Apache-2.0"
+
+[[windows_x86_64_msvc.clarify.files]]
+path = "license-mit"
+license = "MIT"
+checksum = "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+
+[[windows_x86_64_msvc.clarify.files]]
+path = "license-apache-2.0"
+license = "Apache-2.0"
+checksum = "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b"
+
+# Slint helper crates keep their license texts in LICENSES/.
+
+[vtable.clarify]
+license = "MIT OR Apache-2.0"
+
+[[vtable.clarify.files]]
+path = "LICENSES/MIT.txt"
+license = "MIT"
+checksum = "b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0"
+
+[[vtable.clarify.files]]
+path = "LICENSES/Apache-2.0.txt"
+license = "Apache-2.0"
+checksum = "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff"
+
+[vtable-macro.clarify]
+license = "MIT OR Apache-2.0"
+
+[[vtable-macro.clarify.files]]
+path = "LICENSES/MIT.txt"
+license = "MIT"
+checksum = "b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0"
+
+[[vtable-macro.clarify.files]]
+path = "LICENSES/Apache-2.0.txt"
+license = "Apache-2.0"
+checksum = "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff"
+
+[const-field-offset.clarify]
+license = "MIT OR Apache-2.0"
+
+[[const-field-offset.clarify.files]]
+path = "LICENSES/MIT.txt"
+license = "MIT"
+checksum = "b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0"
+
+[[const-field-offset.clarify.files]]
+path = "LICENSES/Apache-2.0.txt"
+license = "Apache-2.0"
+checksum = "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff"
+
+[const-field-offset-macro.clarify]
+license = "MIT OR Apache-2.0"
+
+[[const-field-offset-macro.clarify.files]]
+path = "LICENSES/MIT.txt"
+license = "MIT"
+checksum = "b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0"
+
+[[const-field-offset-macro.clarify.files]]
+path = "LICENSES/Apache-2.0.txt"
+license = "Apache-2.0"
+checksum = "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff"
+
+# chrono 0.4.45 keeps MIT and Apache-2.0 in one file (cargo-about's own workaround
+# matches an older revision of that file).
+
+[chrono.clarify]
+license = "MIT OR Apache-2.0"
+
+[[chrono.clarify.files]]
+path = "LICENSE.txt"
+license = "MIT"
+checksum = "332b974a713ff4e5536be4732fbffd1026694d4a1cbe8d832c969625d991f22c"
+start = "The MIT License (MIT)"
+end = "THE SOFTWARE."
+
+[[chrono.clarify.files]]
+path = "LICENSE.txt"
+license = "Apache-2.0"
+checksum = "769f80b5bcb42ed0af4e4d2fd74e1ac9bf843cb80c5a29219d1ef3544428a6bb"
+start = "                              Apache License"
+end = "limitations under the License."
+
+[dpi.clarify]
+license = "Apache-2.0 AND MIT"
+
+[[dpi.clarify.files]]
+path = "LICENSE"
+license = "Apache-2.0"
+checksum = "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a"
+
+[[dpi.clarify.files]]
+path = "LICENSE-LIBM-MIT"
+license = "MIT"
+checksum = "9eff396a99bafd208e7126602420d6864f6066c08b84485a5b032320a9c01997"
+
+[libm.clarify]
+license = "MIT"
+
+[[libm.clarify.files]]
+path = "LICENSE.txt"
+license = "MIT"
+checksum = "3823dda7cf046602f4b4e77ec8e227863dc4736037cc85bb33d9f19febe16bb7"
+
+# Published without license files: the files come from the crate's repository at the
+# commit recorded in .cargo_vcs_info.json. AccessKit includes Chromium-derived code.
+
+[accesskit.clarify]
+license = "(MIT OR Apache-2.0) AND BSD-3-Clause"
+
+[[accesskit.clarify.git]]
+path = "LICENSE-MIT"
+license = "MIT"
+checksum = "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+
+[[accesskit.clarify.git]]
+path = "LICENSE-APACHE"
+license = "Apache-2.0"
+checksum = "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+
+[[accesskit.clarify.git]]
+path = "LICENSE.chromium"
+license = "BSD-3-Clause"
+checksum = "845022e0c1db1abb41a6ba4cd3c4b674ec290f3359d9d3c78ae558d4c0ed9308"
+
+[accesskit_consumer.clarify]
+license = "(MIT OR Apache-2.0) AND BSD-3-Clause"
+
+[[accesskit_consumer.clarify.git]]
+path = "LICENSE-MIT"
+license = "MIT"
+checksum = "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+
+[[accesskit_consumer.clarify.git]]
+path = "LICENSE-APACHE"
+license = "Apache-2.0"
+checksum = "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+
+[[accesskit_consumer.clarify.git]]
+path = "LICENSE.chromium"
+license = "BSD-3-Clause"
+checksum = "845022e0c1db1abb41a6ba4cd3c4b674ec290f3359d9d3c78ae558d4c0ed9308"
+
+[accesskit_windows.clarify]
+license = "(MIT OR Apache-2.0) AND BSD-3-Clause"
+
+[[accesskit_windows.clarify.git]]
+path = "LICENSE-MIT"
+license = "MIT"
+checksum = "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+
+[[accesskit_windows.clarify.git]]
+path = "LICENSE-APACHE"
+license = "Apache-2.0"
+checksum = "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+
+[[accesskit_windows.clarify.git]]
+path = "LICENSE.chromium"
+license = "BSD-3-Clause"
+checksum = "845022e0c1db1abb41a6ba4cd3c4b674ec290f3359d9d3c78ae558d4c0ed9308"
+
+[lyon_algorithms.clarify]
+license = "MIT OR Apache-2.0"
+
+[[lyon_algorithms.clarify.git]]
+path = "LICENSE-MIT"
+license = "MIT"
+checksum = "80f275e90d799911ed3830a7f242a2ef5a4ade2092fe0aa07bfb2d2cf2f2b95e"
+
+[[lyon_algorithms.clarify.git]]
+path = "LICENSE-APACHE"
+license = "Apache-2.0"
+checksum = "216486f29671a4262efe32af6d84a75bef398127f8c5f369b5c8305983887a06"
+
+[lyon_extra.clarify]
+license = "MIT OR Apache-2.0"
+
+[[lyon_extra.clarify.git]]
+path = "LICENSE-MIT"
+license = "MIT"
+checksum = "80f275e90d799911ed3830a7f242a2ef5a4ade2092fe0aa07bfb2d2cf2f2b95e"
+
+[[lyon_extra.clarify.git]]
+path = "LICENSE-APACHE"
+license = "Apache-2.0"
+checksum = "216486f29671a4262efe32af6d84a75bef398127f8c5f369b5c8305983887a06"
+
+[lyon_geom.clarify]
+license = "MIT OR Apache-2.0"
+
+[[lyon_geom.clarify.git]]
+path = "LICENSE-MIT"
+license = "MIT"
+checksum = "80f275e90d799911ed3830a7f242a2ef5a4ade2092fe0aa07bfb2d2cf2f2b95e"
+
+[[lyon_geom.clarify.git]]
+path = "LICENSE-APACHE"
+license = "Apache-2.0"
+checksum = "216486f29671a4262efe32af6d84a75bef398127f8c5f369b5c8305983887a06"
+
+[lyon_path.clarify]
+license = "MIT OR Apache-2.0"
+
+[[lyon_path.clarify.git]]
+path = "LICENSE-MIT"
+license = "MIT"
+checksum = "80f275e90d799911ed3830a7f242a2ef5a4ade2092fe0aa07bfb2d2cf2f2b95e"
+
+[[lyon_path.clarify.git]]
+path = "LICENSE-APACHE"
+license = "Apache-2.0"
+checksum = "216486f29671a4262efe32af6d84a75bef398127f8c5f369b5c8305983887a06"
+
+[rspolib.clarify]
+license = "MIT"
+
+[[rspolib.clarify.git]]
+path = "LICENSE"
+license = "MIT"
+checksum = "4fe9b5fce8fd028261959d039d19ef66182be088ab48ffa97dbeaef7b35e39c3"
+
+[taffy.clarify]
+license = "MIT"
+
+[[taffy.clarify.git]]
+path = "LICENSE"
+license = "MIT"
+checksum = "f97daf1a0124413dccf399a4e6626b4b74acd05282f80b6d64ac82225650b77a"
+
+[clipboard-win.clarify]
+license = "BSL-1.0"
+
+[[clipboard-win.clarify.git]]
+path = "LICENSE"
+license = "BSL-1.0"
+checksum = "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"

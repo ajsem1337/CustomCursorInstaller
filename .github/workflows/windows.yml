@@ -31,9 +31,22 @@ jobs:
       - name: Build release
         run: cargo build --locked --release
 
+      - name: Third-party licenses
+        shell: bash
+        run: |
+          set -eu
+          cargo install --locked cargo-about --version 0.9.3 --features cli
+          cargo about generate --locked --fail --target x86_64-pc-windows-msvc -o THIRD-PARTY-LICENSES.txt about.hbs
+          if grep -n MISSING-LICENSE-FILE THIRD-PARTY-LICENSES.txt; then exit 1; fi
+
+      # A release attaches these three files and their SHA256SUMS.
+      - name: Collect release files
+        shell: bash
+        run: mkdir dist && cp target/release/CustomCursorInstaller.exe LICENSE THIRD-PARTY-LICENSES.txt dist/
+
       - name: Upload EXE
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: CustomCursorInstaller
-          path: target/release/CustomCursorInstaller.exe
+          path: dist/
           if-no-files-found: error
