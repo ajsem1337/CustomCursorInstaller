@@ -1,4 +1,4 @@
-name: Windows installer checks
+name: Windows build
 
 on:
   push:
@@ -9,19 +9,31 @@ permissions:
   contents: read
 
 jobs:
-  install:
+  build:
     runs-on: windows-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        shell: [powershell, pwsh]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Check package and install twice (Windows PowerShell 5.1)
-        if: matrix.shell == 'powershell'
-        shell: powershell
-        run: ./tests/Test-InstallCursor.ps1
-      - name: Check package and install twice (PowerShell 7)
-        if: matrix.shell == 'pwsh'
-        shell: pwsh
-        run: ./tests/Test-InstallCursor.ps1
+
+      - name: Update Rust
+        run: rustup update stable --no-self-update && rustup default stable && rustup component add rustfmt clippy
+
+      - name: Check formatting
+        run: cargo fmt --check
+
+      - name: Lint
+        run: cargo clippy --locked --all-targets -- -D warnings
+
+      # Unit tests, SetupAPI INF parsing, cursor rendering and the install
+      # rollback tests (against a test registry key, not the real settings).
+      - name: Test
+        run: cargo test --locked
+
+      - name: Build release
+        run: cargo build --locked --release
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: CustomCursorInstaller
+          path: target/release/CustomCursorInstaller.exe
+          if-no-files-found: error
