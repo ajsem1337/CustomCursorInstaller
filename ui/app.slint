@@ -1,0 +1,504 @@
+import { Palette } from "std-widgets.slint";
+
+// ---- Design tokens ----
+export global Theme {
+    // 0 = follow Windows, 1 = light, 2 = dark
+    in-out property <int> mode: 0;
+    out property <bool> system-dark: Palette.color-scheme == ColorScheme.dark;
+    out property <bool> dark: mode == 2 || (mode == 0 && system-dark);
+
+    out property <color> window-bg: dark ? #24263a : #f4f5f8;
+    out property <color> surface: dark ? #2d3043 : #ffffff;
+    out property <color> surface-hover: dark ? #363a50 : #eceef4;
+    out property <color> border: dark ? #3f4359 : #dcdfe7;
+    out property <color> text: dark ? #e6e8f0 : #1b1e2b;
+    out property <color> muted: dark ? #9da2b8 : #646a7e;
+    out property <color> accent: #2563eb;
+    out property <color> accent-hover: #3b76f6;
+    out property <color> accent-soft: dark ? #2563eb33 : #2563eb1a;
+    out property <color> success: dark ? #4ade80 : #15803d;
+    out property <color> warning: dark ? #fbbf24 : #b45309;
+    out property <color> error: dark ? #f87171 : #dc2626;
+    out property <length> radius: 8px;
+    out property <duration> fast: 140ms;
+
+    public pure function tone(kind: int) -> color {
+        if kind == 1 { return success; }
+        if kind == 2 { return warning; }
+        if kind == 3 { return error; }
+        return muted;
+    }
+}
+
+// ---- Icons: own stroke paths in a 24x24 box ----
+export global Icons {
+    out property <[string]> roles: [
+        "M6 3 L19 12 L12.5 13.5 L9.5 20 Z",
+        "M12 3 A9 9 0 1 1 11.99 3 Z M9.5 9.5 A2.5 2.5 0 1 1 13 11.8 C12.4 12.2 12 12.7 12 13.8 M12 17 L12 17.1",
+        "M12 3 A9 9 0 1 1 3 12",
+        "M12 3 V6 M12 18 V21 M3 12 H6 M18 12 H21 M5.6 5.6 L7.8 7.8 M16.2 16.2 L18.4 18.4 M5.6 18.4 L7.8 16.2 M16.2 7.8 L18.4 5.6",
+        "M12 2 V9 M12 15 V22 M2 12 H9 M15 12 H22",
+        "M9 4 H15 M9 20 H15 M12 4 V20",
+        "M4 20 L8 19 L19 8 L16 5 L5 16 Z",
+        "M12 3 A9 9 0 1 1 11.99 3 Z M5.6 5.6 L18.4 18.4",
+        "M12 3 V21 M8 7 L12 3 L16 7 M8 17 L12 21 L16 17",
+        "M3 12 H21 M7 8 L3 12 L7 16 M17 8 L21 12 L17 16",
+        "M5 5 L19 19 M5 11 V5 H11 M19 13 V19 H13",
+        "M19 5 L5 19 M13 5 H19 V11 M5 13 V19 H11",
+        "M12 2 V22 M2 12 H22 M9 5 L12 2 L15 5 M9 19 L12 22 L15 19 M5 9 L2 12 L5 15 M19 9 L22 12 L19 15",
+        "M12 20 V4 M6 10 L12 4 L18 10",
+        "M9 11 V5 A1.5 1.5 0 0 1 12 5 V11 M12 10 A1.5 1.5 0 0 1 15 10 V11 M15 10.5 A1.5 1.5 0 0 1 18 10.5 V15 A6 6 0 0 1 12 21 H11 A5 5 0 0 1 7 19 L4.5 15 A1.5 1.5 0 0 1 7 13.5 L9 15.5",
+        "M12 21 C12 21 5 14.5 5 9.5 A7 7 0 0 1 19 9.5 C19 14.5 12 21 12 21 Z M12 7.5 A2 2 0 1 1 11.99 7.5 Z",
+        "M12 4 A4 4 0 1 1 11.99 4 Z M4 21 C4 16.5 7.5 14 12 14 C16.5 14 20 16.5 20 21",
+    ];
+    out property <string> files: "M4 7 A2 2 0 0 1 6 5 H10 L12 7 H18 A2 2 0 0 1 20 9 V17 A2 2 0 0 1 18 19 H6 A2 2 0 0 1 4 17 Z M12 10 V16 M9 13 H15";
+    out property <string> folder: "M3 7 A2 2 0 0 1 5 5 H9 L11 7 H19 A2 2 0 0 1 21 9 V17 A2 2 0 0 1 19 19 H5 A2 2 0 0 1 3 17 Z";
+    out property <string> clear: "M7 7 L17 17 M17 7 L7 17";
+    out property <string> system: "M3 5 H21 V16 H3 Z M9 20 H15 M12 16 V20";
+    out property <string> sun: "M12 8 A4 4 0 1 1 11.99 8 Z M12 2 V4 M12 20 V22 M2 12 H4 M20 12 H22 M4.9 4.9 L6.3 6.3 M17.7 17.7 L19.1 19.1 M4.9 19.1 L6.3 17.7 M17.7 6.3 L19.1 4.9";
+    out property <string> moon: "M20 14.5 A8 8 0 1 1 9.5 4 A6.5 6.5 0 0 0 20 14.5 Z";
+}
+
+component Icon inherits Path {
+    in property <string> d;
+    in property <length> size: 18px;
+    commands: d;
+    stroke: Theme.text;
+    stroke-width: 1.6px;
+    stroke-line-cap: round;
+    stroke-line-join: round;
+    fill: transparent;
+    viewbox-width: 24;
+    viewbox-height: 24;
+    width: size;
+    height: size;
+}
+
+component Btn inherits Rectangle {
+    in property <string> text;
+    in property <bool> primary;
+    in property <bool> enabled: true;
+    callback clicked;
+    height: 44px;
+    border-radius: Theme.radius;
+    border-width: primary ? 0 : 1px;
+    border-color: Theme.border;
+    opacity: enabled ? 1 : 0.45;
+    background: primary ? (ta.has-hover && enabled ? Theme.accent-hover : Theme.accent)
+                        : (ta.has-hover ? Theme.surface-hover : transparent);
+    animate background, opacity { duration: Theme.fast; }
+    accessible-role: button;
+    accessible-label: text;
+    accessible-enabled: enabled;
+    accessible-action-default => { if enabled { clicked(); } }
+    Text {
+        text: root.text;
+        color: primary ? #ffffff : Theme.text;
+        font-size: 15px;
+        font-weight: primary ? 600 : 400;
+    }
+    ta := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: root.enabled ? pointer : default;
+        clicked => { root.clicked(); }
+    }
+}
+
+component IconButton inherits Rectangle {
+    in property <string> d;
+    in property <string> label;
+    in property <color> tint: Theme.muted;
+    in property <bool> active;
+    out property <bool> hovering: ta.has-hover;
+    callback clicked;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    background: active ? Theme.surface : ta.has-hover ? Theme.surface-hover : transparent;
+    animate background { duration: Theme.fast; }
+    accessible-role: button;
+    accessible-label: label;
+    accessible-action-default => { clicked(); }
+    Icon { d: root.d; size: 16px; stroke: ta.has-hover || active ? Theme.text : root.tint; animate stroke { duration: Theme.fast; } }
+    ta := TouchArea { mouse-cursor: pointer; clicked => { root.clicked(); } }
+}
+
+// Dashed rounded outline drawn with Path (Rectangle borders are solid only).
+component DashedOutline inherits Path {
+    in property <length> r: 12px;
+    stroke-width: 1.2px;
+    stroke-dash-array: [5px, 4px];
+    fill: transparent;
+    viewbox-width: self.width / 1px;
+    viewbox-height: self.height / 1px;
+    MoveTo { x: root.r / 1px; y: 0.6; }
+    LineTo { x: (root.width - root.r) / 1px; y: 0.6; }
+    ArcTo { x: root.width / 1px - 0.6; y: root.r / 1px; radius-x: root.r / 1px - 0.6; radius-y: root.r / 1px - 0.6; sweep: true; }
+    LineTo { x: root.width / 1px - 0.6; y: (root.height - root.r) / 1px; }
+    ArcTo { x: (root.width - root.r) / 1px; y: root.height / 1px - 0.6; radius-x: root.r / 1px - 0.6; radius-y: root.r / 1px - 0.6; sweep: true; }
+    LineTo { x: root.r / 1px; y: root.height / 1px - 0.6; }
+    ArcTo { x: 0.6; y: (root.height - root.r) / 1px; radius-x: root.r / 1px - 0.6; radius-y: root.r / 1px - 0.6; sweep: true; }
+    LineTo { x: 0.6; y: root.r / 1px; }
+    ArcTo { x: root.r / 1px; y: 0.6; radius-x: root.r / 1px - 0.6; radius-y: root.r / 1px - 0.6; sweep: true; }
+}
+
+component ChooseCard inherits Rectangle {
+    callback choose;
+    height: 176px;
+    border-radius: 12px;
+    background: ta.has-hover ? Theme.accent-soft : transparent;
+    animate background { duration: Theme.fast; }
+    DashedOutline {
+        width: parent.width;
+        height: parent.height;
+        stroke: ta.has-hover ? Theme.accent : Theme.muted.with-alpha(0.6);
+        animate stroke { duration: Theme.fast; }
+    }
+    ta := TouchArea { mouse-cursor: pointer; clicked => { root.choose(); } }
+    VerticalLayout {
+        alignment: center;
+        spacing: 6px;
+        HorizontalLayout {
+            alignment: center;
+            Icon { d: Icons.files; size: 30px; stroke: ta.has-hover ? Theme.accent : Theme.muted; animate stroke { duration: Theme.fast; } }
+        }
+        Text { text: "Choose your cursors"; color: Theme.text; font-size: 16px; font-weight: 600; horizontal-alignment: center; }
+        Text { text: "An install.inf, or .cur and .ani files"; color: Theme.muted; font-size: 13px; horizontal-alignment: center; }
+        HorizontalLayout {
+            alignment: center;
+            padding-top: 6px;
+            Btn { text: "Choose files…"; width: 132px; height: 38px; clicked => { root.choose(); } }
+        }
+    }
+}
+
+component PreviewCard inherits Rectangle {
+    in property <image> frame;
+    in property <bool> has-frame;
+    in property <int> role-index;
+    in property <string> role;
+    in property <string> file;
+    in property <string> source;
+    callback choose;
+    height: 136px;
+    border-radius: 12px;
+    border-width: 1px;
+    border-color: Theme.border;
+    background: Theme.surface;
+    HorizontalLayout {
+        padding: 12px;
+        spacing: 16px;
+        Rectangle {
+            width: 112px;
+            border-radius: 10px;
+            background: Theme.window-bg;
+            // Rendered at the screen's scale and cropped; shown pixel for pixel.
+            if root.has-frame: Image {
+                source: root.frame;
+                width: min(96px, self.source.width * 1phx);
+                height: min(96px, self.source.height * 1phx);
+                image-fit: contain;
+                accessible-role: image;
+                accessible-label: "Preview of " + root.role;
+            }
+            if !root.has-frame && root.role-index >= 0: Icon {
+                d: Icons.roles[root.role-index];
+                size: 40px;
+                stroke: Theme.muted.with-alpha(0.5);
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: 4px;
+            Text { text: root.role; color: Theme.text; font-size: 16px; font-weight: 600; overflow: elide; }
+            Text { text: root.file; color: Theme.muted; font-size: 13px; overflow: elide; }
+            Text { text: root.source; color: Theme.muted; font-size: 12px; overflow: elide; }
+            HorizontalLayout {
+                alignment: start;
+                padding-top: 6px;
+                link := Text {
+                    text: "Choose other files…";
+                    color: link-ta.has-hover ? Theme.accent-hover : Theme.accent;
+                    font-size: 13px;
+                    accessible-role: button;
+                    accessible-action-default => { root.choose(); }
+                    link-ta := TouchArea { mouse-cursor: pointer; clicked => { root.choose(); } }
+                }
+            }
+        }
+    }
+}
+
+export struct RoleItem {
+    label: string,
+    file: string,
+    // 0 = not assigned, 1 = assigned, 2 = several candidates
+    state: int,
+    thumb: image,
+}
+
+component RoleRow inherits Rectangle {
+    in property <RoleItem> item;
+    in property <int> index;
+    in property <bool> selected;
+    callback select;
+    callback pick;
+    callback clear;
+    height: 40px;
+    border-radius: 6px;
+    background: selected ? Theme.accent-soft : ta.has-hover ? Theme.surface-hover : transparent;
+    animate background { duration: Theme.fast; }
+    accessible-role: list-item;
+    accessible-label: item.label + ": " + (item.state == 1 ? item.file : item.state == 2 ? "several files match" : "not assigned");
+    accessible-item-selected: selected;
+    accessible-action-default => { select(); }
+    ta := TouchArea { clicked => { root.select(); } }
+    HorizontalLayout {
+        padding-left: 8px;
+        padding-right: 4px;
+        spacing: 12px;
+        Rectangle {
+            width: 28px;
+            if item.state == 1: Image {
+                source: item.thumb;
+                width: min(28px, self.source.width * 1phx);
+                height: min(28px, self.source.height * 1phx);
+                image-fit: contain;
+            }
+            if item.state != 1: Icon { d: Icons.roles[root.index]; size: 18px; stroke: Theme.muted.with-alpha(0.55); }
+        }
+        Text {
+            text: item.label;
+            color: item.state == 1 ? Theme.text : Theme.muted;
+            font-size: 14px;
+            vertical-alignment: center;
+            horizontal-stretch: 1;
+        }
+        Text {
+            text: item.state == 1 ? item.file : item.state == 2 ? "Several files match" : "Not assigned";
+            color: item.state == 2 ? Theme.warning : item.state == 1 ? Theme.muted : Theme.muted.with-alpha(0.7);
+            font-size: 13px;
+            vertical-alignment: center;
+            overflow: elide;
+            max-width: 210px;
+        }
+        VerticalLayout {
+            alignment: center;
+            width: 64px;
+            HorizontalLayout {
+                spacing: 2px;
+                height: 30px;
+                Rectangle {
+                    width: 30px;
+                    // Always present for assigned roles; shown on hover or selection.
+                    if item.state == 1: IconButton {
+                        d: Icons.clear;
+                        label: "Clear " + item.label;
+                        opacity: ta.has-hover || root.selected || self.hovering ? 1 : 0;
+                        animate opacity { duration: Theme.fast; }
+                        clicked => { root.clear(); }
+                    }
+                }
+                IconButton {
+                    d: Icons.folder;
+                    label: "Choose a file for " + item.label;
+                    clicked => { root.pick(); }
+                }
+            }
+        }
+    }
+}
+
+// Scrollable list with a slim scrollbar in the app's own colours.
+component RoleList inherits Rectangle {
+    in property <[RoleItem]> roles;
+    in property <int> selected;
+    callback select(int);
+    callback pick(int);
+    callback clear(int);
+    flick := Flickable {
+        width: parent.width - 10px;
+        x: 0;
+        content-height: list.preferred-height;
+        list := VerticalLayout {
+            width: flick.width;
+            for item[i] in root.roles: RoleRow {
+                item: item;
+                index: i;
+                selected: i == root.selected;
+                select => { root.select(i); }
+                pick => { root.pick(i); }
+                clear => { root.clear(i); }
+            }
+        }
+    }
+    if flick.content-height > flick.height: Rectangle {
+        property <length> thumb-h: max(28px, root.height * root.height / flick.content-height);
+        property <length> range: flick.content-height - flick.height;
+        x: root.width - 6px;
+        width: 4px;
+        height: thumb-h;
+        y: range > 0 ? (-flick.content-y / range) * (root.height - thumb-h) : 0;
+        border-radius: 2px;
+        background: drag.pressed || drag.has-hover ? Theme.muted : Theme.border;
+        drag := TouchArea {
+            property <length> start-y;
+            width: 12px;
+            x: -4px;
+            pointer-event(e) => {
+                if e.kind == PointerEventKind.down { self.start-y = -flick.content-y; }
+            }
+            moved => {
+                flick.content-y = -clamp(self.start-y + (self.mouse-y - self.pressed-y) * range / (root.height - thumb-h), 0, range);
+            }
+        }
+    }
+}
+
+export component App inherits Window {
+    title: "Custom Cursor Installer";
+    icon: @image-url("../assets/window-icon.png");
+    preferred-width: 600px;
+    preferred-height: 800px;
+    min-width: 520px;
+    min-height: 640px;
+    background: Theme.window-bg;
+    default-font-family: "Segoe UI Variable Text";
+
+    in property <[RoleItem]> roles;
+    in-out property <int> selected: -1;
+    in property <bool> loaded;
+    in property <image> preview-frame;
+    in property <bool> has-preview;
+    in property <string> preview-file;
+    in property <string> source;
+    in-out property <string> scheme-name;
+    in property <string> name-note;
+    in property <int> name-note-kind;
+    in property <string> status;
+    in property <int> status-kind;
+    in property <bool> can-apply;
+    in property <int> assigned;
+
+    callback choose-files();
+    callback select-role(int);
+    callback pick-role(int);
+    callback clear-role(int);
+    callback name-edited(string);
+    callback apply();
+    callback theme-picked(int);
+    // Keeps the native title bar in the app's theme.
+    callback title-bar-dark(bool);
+
+    property <bool> dark: Theme.dark;
+    property <bool> system-dark: Theme.system-dark;
+    changed dark => { root.title-bar-dark(self.dark); }
+    changed system-dark => { root.title-bar-dark(self.dark); }
+
+    VerticalLayout {
+        padding: 24px;
+        padding-top: 18px;
+        spacing: 14px;
+
+        HorizontalLayout {
+            spacing: 10px;
+            Icon { d: Icons.roles[0]; size: 20px; y: (parent.height - self.height) / 2; }
+            Text {
+                text: "Custom Cursor Installer";
+                color: Theme.text;
+                font-size: 18px;
+                font-weight: 600;
+                vertical-alignment: center;
+                horizontal-stretch: 1;
+            }
+            Rectangle {
+                width: 104px;
+                height: 36px;
+                border-radius: 8px;
+                background: Theme.surface-hover;
+                HorizontalLayout {
+                    padding: 3px;
+                    spacing: 2px;
+                    IconButton { d: Icons.system; label: "Theme: follow Windows"; active: Theme.mode == 0; clicked => { root.theme-picked(0); } }
+                    IconButton { d: Icons.sun; label: "Theme: light"; active: Theme.mode == 1; clicked => { root.theme-picked(1); } }
+                    IconButton { d: Icons.moon; label: "Theme: dark"; active: Theme.mode == 2; clicked => { root.theme-picked(2); } }
+                }
+            }
+        }
+        Rectangle { height: 1px; background: Theme.border; }
+
+        if !root.loaded: ChooseCard { choose => { root.choose-files(); } }
+        if root.loaded: PreviewCard {
+            frame: root.preview-frame;
+            has-frame: root.has-preview;
+            role-index: root.selected;
+            role: root.selected >= 0 ? root.roles[root.selected].label : "";
+            file: root.preview-file;
+            source: root.source;
+            choose => { root.choose-files(); }
+        }
+
+        VerticalLayout {
+            spacing: 6px;
+            vertical-stretch: 0;
+            Text { text: "Scheme name"; color: Theme.muted; font-size: 13px; }
+            Rectangle {
+                height: 42px;
+                border-radius: Theme.radius;
+                background: Theme.surface;
+                border-width: 1px;
+                border-color: input.has-focus ? Theme.accent : Theme.border;
+                animate border-color { duration: Theme.fast; }
+                input := TextInput {
+                    x: 12px;
+                    width: parent.width - 24px;
+                    text <=> root.scheme-name;
+                    color: Theme.text;
+                    font-size: 15px;
+                    vertical-alignment: center;
+                    single-line: true;
+                    selection-background-color: Theme.accent.with-alpha(0.35);
+                    accessible-label: "Scheme name";
+                    edited => { root.name-edited(self.text); }
+                    accepted => { if root.can-apply { root.apply(); } }
+                }
+            }
+            if root.name-note != "": Text {
+                text: root.name-note;
+                color: Theme.tone(root.name-note-kind);
+                font-size: 12px;
+                wrap: word-wrap;
+            }
+        }
+
+        HorizontalLayout {
+            Text { text: "Cursor roles"; color: Theme.text; font-size: 15px; font-weight: 600; horizontal-stretch: 1; }
+            Text { text: root.assigned + " / 17 assigned"; color: Theme.muted; font-size: 13px; vertical-alignment: center; }
+        }
+        RoleList {
+            vertical-stretch: 1;
+            min-height: 160px;
+            roles: root.roles;
+            selected: root.selected;
+            select(i) => { root.select-role(i); }
+            pick(i) => { root.pick-role(i); }
+            clear(i) => { root.clear-role(i); }
+        }
+
+        Rectangle { height: 1px; background: Theme.border; }
+        if root.status != "": Text {
+            text: root.status;
+            color: Theme.tone(root.status-kind);
+            font-size: 13px;
+            wrap: word-wrap;
+            horizontal-alignment: center;
+            accessible-role: text;
+        }
+        Btn {
+            text: "Apply";
+            primary: true;
+            enabled: root.can-apply;
+            clicked => { root.apply(); }
+        }
+    }
+}

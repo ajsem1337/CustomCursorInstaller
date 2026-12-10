@@ -1,0 +1,46 @@
+[package]
+name = "custom-cursor-installer"
+version = "2.0.0"
+edition = "2024"
+rust-version = "1.95"
+description = "Install a Windows cursor scheme for the current user. Choose. Name it. Apply."
+license = "MIT"
+repository = "https://github.com/ajsem1337/CustomCursorInstaller"
+publish = false
+
+[[bin]]
+name = "CustomCursorInstaller"
+path = "src/main.rs"
+test = false
+
+[target.'cfg(windows)'.dependencies]
+slint = { version = "1.19", default-features = false, features = [
+    "std",
+    "compat-1-2",
+    "backend-winit",
+    "renderer-software",
+    "accessibility",
+    "raw-window-handle-06",
+] }
+raw-window-handle = "0.6"
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Devices_DeviceAndDriverInstallation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_System_Registry",
+    "Win32_UI_Controls_Dialogs",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+slint-build = "1.19"
+embed-resource = "3.0"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
