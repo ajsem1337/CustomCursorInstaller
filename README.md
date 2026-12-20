@@ -1,6 +1,7 @@
 # Custom Cursor Installer
 
 ![Made with AI](https://raw.githubusercontent.com/ajsem1337/ajsem1337/main/assets/made-with-ai.svg)
+[![CI](https://img.shields.io/github/actions/workflow/status/ajsem1337/CustomCursorInstaller/windows.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=F2C9DC&label=CI&labelColor=161B22)](https://github.com/ajsem1337/CustomCursorInstaller/actions/workflows/windows.yml)
 
 **Choose. Name it. Apply.**
 
